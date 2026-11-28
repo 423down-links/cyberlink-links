@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-28T09:56:04.634752+00:00",
+  "updated_at": "2026-11-28T18:01:59.575250+00:00",
   "products": [
     {
       "product": "PowerDirector",
@@ -14,7 +14,7 @@
       "build_date": "2026-11-26",
       "last_modified": "Fri, 27 Nov 2026 06:43:09 GMT",
       "md5": "e82a8c57b86695aafbca03fd75a04f5a",
-      "fetched_at": "2026-11-28T09:56:03.296488+00:00"
+      "fetched_at": "2026-11-28T18:01:57.957624+00:00"
     },
     {
       "product": "PhotoDirector",
@@ -23,13 +23,13 @@
       "product_name": "PhotoDirector",
       "link": "https://build.cyberlink.com/Retail/PhotoDirector/EKHUVNERELN4/PhotoDirector_18.0.11.1123.1601_e8f01d9aa_23_Essential_PTD261012-01.exe",
       "token": "5F73OXUQ5M4N8J",
-      "downloader_url": "https://build.cyberlink.com/Retail/PhotoDirector/IPK6YMHXE4JLCAZ2/CyberLink_PhotoDirector_Downloader.exe",
+      "downloader_url": "https://build.cyberlink.com/Retail/PhotoDirector/EKHUVNERELN4/CyberLink_PhotoDirector_Downloader.exe",
       "size": 704136128,
       "size_mb": 671.5,
       "build_date": "2026-11-23",
       "last_modified": "Mon, 23 Nov 2026 10:19:14 GMT",
       "md5": "c93a19043a344d73ea099331a7b26aad",
-      "fetched_at": "2026-11-28T09:56:04.633809+00:00"
+      "fetched_at": "2026-11-28T18:01:59.574406+00:00"
     }
   ]
 }
