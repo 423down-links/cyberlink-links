@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-01T01:25:06.201752+00:00",
+  "updated_at": "2026-12-01T18:51:06.628911+00:00",
   "products": [
     {
       "product": "PowerDirector",
@@ -8,13 +8,13 @@
       "product_name": "PowerDirector",
       "link": "https://build.cyberlink.com/Retail/PowerDirector/Q76COJ1J90S/PowerDirector_1126_25.0.11_365_Essential_VDE261126-01.exe",
       "token": "I8KJVKIFAO5",
-      "downloader_url": "https://build.cyberlink.com/Retail/PowerDirector/WU18ZHKQ2W22/CyberLink_PowerDirector_Downloader.exe",
+      "downloader_url": "https://build.cyberlink.com/Retail/PowerDirector/Q76COJ1J90S/CyberLink_PowerDirector_Downloader.exe",
       "size": 736227344,
       "size_mb": 702.1,
       "build_date": "2026-11-26",
       "last_modified": "Fri, 27 Nov 2026 06:43:09 GMT",
       "md5": "e82a8c57b86695aafbca03fd75a04f5a",
-      "fetched_at": "2026-12-01T01:25:04.670522+00:00"
+      "fetched_at": "2026-12-01T18:51:05.018576+00:00"
     },
     {
       "product": "PhotoDirector",
@@ -23,13 +23,13 @@
       "product_name": "PhotoDirector",
       "link": "https://build.cyberlink.com/Retail/PhotoDirector/3D7WEF74WYLZ5/PhotoDirector_18.0.11.1126.1601_c0b8834d6_28_Essential_PTD261126-01.exe",
       "token": "5F73OXUQ5M4N8J",
-      "downloader_url": "https://build.cyberlink.com/Retail/PhotoDirector/IPK6YMHXE4JLCAZ2/CyberLink_PhotoDirector_Downloader.exe",
+      "downloader_url": "https://build.cyberlink.com/Retail/PhotoDirector/3D7WEF74WYLZ5/CyberLink_PhotoDirector_Downloader.exe",
       "size": 704168928,
       "size_mb": 671.5,
       "build_date": "2026-11-26",
       "last_modified": "Fri, 27 Nov 2026 05:09:31 GMT",
       "md5": "f6540c84ccf74fdbeca479fb71414c24",
-      "fetched_at": "2026-12-01T01:25:06.200859+00:00"
+      "fetched_at": "2026-12-01T18:51:06.627947+00:00"
     }
   ]
 }
