@@ -29,6 +29,7 @@ import re
 import json
 import os
 import sys
+import time
 import subprocess
 import tempfile
 import shutil
@@ -199,7 +200,14 @@ def sr_candidates(cfg):
 
     SR（如 PTD261027-01 / VDE261019-01）按**构建日**分配，每个构建换一个新的；
     硬编码旧 SR 就只能拿到那天的旧包 —— 这就是线上长期停更的根因。
-    从今天往前枚举 ``{prefix}{YYMMDD}-01``，并发探测后取接口返回的最大版本。
+
+    ⚠️ SR 参数实测（2026-11-30 密集映射实验，与 softofficelink 同结论）决定返回
+    哪条构建流：陈旧 SR 会拿回它年代的旧包（VDE261126-01 现在回的是 1104 包）、
+    无效 SR 报 error；同一天的 -01/-06 等后缀对应不同包（-01=Essential 版本包，
+    -02..05=套件包无版本号会被丢弃，版本包后缀实测有 -06 的先例 VDE261103-06）。
+    **只扫 -01 会漏掉后缀偏移的构建**（1124 构建从未被检出、停更 23 天的根因）。
+    枚举策略：最近 sr_dense_days 天（默认 7）全后缀 -01..-06，更早的日子只扫
+    -01（旧构建的 SR 会被服务端下线，扫了也无效），取所有命中里版本最大者。
     """
     srs = cfg.get('full_sr') or []
     if isinstance(srs, str):
@@ -209,10 +217,18 @@ def sr_candidates(cfg):
     if not prefix:
         return srs
     days = int(cfg.get('sr_lookback', 60))
+    dense_days = int(cfg.get('sr_dense_days', 7))
+    suf_span = int(cfg.get('sr_suffix_span', 6))
     now = datetime.now(timezone.utc) + timedelta(hours=8)
-    gen = [f"{prefix}{(now - timedelta(days=i)).strftime('%y%m%d')}-01"
-           for i in range(days + 1)]
-    return srs + gen
+    gen = []
+    for i in range(days + 1):
+        day = (now - timedelta(days=i)).strftime('%y%m%d')
+        if i < dense_days:
+            gen.extend(f"{prefix}{day}-{s:02d}" for s in range(1, suf_span + 1))
+        else:
+            gen.append(f"{prefix}{day}-01")
+    seen = set(srs)
+    return srs + [x for x in gen if x not in seen]
 
 
 def fetch_full_installer(cfg):
@@ -233,12 +249,18 @@ def fetch_full_installer(cfg):
               '&VID=4.2.1.14316&LANGUAGE={l}&ostype=Windows').format(
                   n=urllib.parse.quote(name), v=urllib.parse.quote(ver),
                   sr=urllib.parse.quote(sr), l=urllib.parse.quote(lang))
-        try:
-            data, _h, _f = http_get(host + '/prog/util/downloader/get-link-v2.jsp' + qs,
-                                    timeout=12, referer='https://www.cyberlink.com/')
-            obj = json.loads(data.decode('utf-8', 'ignore'))
-        except Exception:
-            return None
+        # 重试 3 次：接口偶发 SSL 瞬断，一次失败就丢掉该 SR 的结果，
+        # 最新构建恰恰只挂在新 SR 上，丢了就等于「检测不到最新版」。
+        for attempt in range(3):
+            try:
+                data, _h, _f = http_get(host + '/prog/util/downloader/get-link-v2.jsp' + qs,
+                                        timeout=12, referer='https://www.cyberlink.com/')
+                obj = json.loads(data.decode('utf-8', 'ignore'))
+                break
+            except Exception:
+                if attempt == 2:
+                    return None
+                time.sleep(1.5)
         link = str(obj.get('link') or '').strip()
         if not link:
             return None

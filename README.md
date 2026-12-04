@@ -8,7 +8,7 @@
 
 ## 功能
 
-- 每 2 小时自动抓取一次（GitHub Actions，UTC 偶数小时 → 北京时间 08~06 点整点）
+- 每 30 分钟自动抓取一次（GitHub Actions，`xx:13 / xx:43` 避开整点高负载，整点排队任务会被 GitHub 丢弃）
 - 自动识别真实版本号，且保证**版本号与下载包同源**（官方 get-link-v2 完整离线包接口）
 - 显示：下载地址 / MD5 / 令牌 / 大小 / 版本 / 构建时间
 - 一键复制
@@ -45,7 +45,9 @@ GET /prog/util/downloader/get-link-v2.jsp
 - 版本号取自包文件名：
   PowerDirector `PowerDirector_1019_25.0.10_365_…` → `25.0.1019.0`；
   PhotoDirector `PhotoDirector_18.0.10.1011.2120_…` → `18.0.1011.0`
-- `SR` 只用于识别产品线（`PTD`=PhotoDirector、`VDE`=PowerDirector），返回的始终是该产品最新构建
+- `SR` 决定返回哪条构建流（`PTD`=PhotoDirector、`VDE`=PowerDirector）：陈旧 SR 会拿回它年代的旧包，
+  无效 SR 报 error；同一天 `-01` 是 Essential 版本包、`-02..05` 是套件包（无版本号自动丢弃），
+  版本包后缀实测有 `-06` 先例 —— 所以最近 7 天**全后缀枚举**、更早只扫 `-01`，取最大版本
 - 命中该通道时**自动跳过 nsane**：订阅 updater 的新构建匿名拿不到对应离线包，
   硬取会再次造成「版本号与下载包不同源」
 
