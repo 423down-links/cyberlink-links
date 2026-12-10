@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09T23:25:05.388074+00:00",
+  "updated_at": "2026-12-10T11:34:35.872806+00:00",
   "products": [
     {
       "product": "PowerDirector",
@@ -8,13 +8,13 @@
       "product_name": "PowerDirector",
       "link": "https://build.cyberlink.com/Retail/PowerDirector/6SP93Q2B62/PowerDirector_1208_25.0.11.3_365_Essential_VDE261207-01.exe",
       "token": "I8KJVKIFAO5",
-      "downloader_url": "https://build.cyberlink.com/Retail/PowerDirector/WU18ZHKQ2W22/CyberLink_PowerDirector_Downloader.exe",
+      "downloader_url": "https://build.cyberlink.com/Retail/PowerDirector/6SP93Q2B62/CyberLink_PowerDirector_Downloader.exe",
       "size": 736147464,
       "size_mb": 702.0,
       "build_date": "2026-12-08",
       "last_modified": "Wed, 09 Dec 2026 04:31:57 GMT",
       "md5": "0ae60decec64cbb5bee259d29a65eb5a",
-      "fetched_at": "2026-12-09T23:25:04.206307+00:00"
+      "fetched_at": "2026-12-10T11:34:34.423570+00:00"
     },
     {
       "product": "PhotoDirector",
@@ -29,7 +29,7 @@
       "build_date": "2026-11-26",
       "last_modified": "Fri, 27 Nov 2026 05:09:31 GMT",
       "md5": "f6540c84ccf74fdbeca479fb71414c24",
-      "fetched_at": "2026-12-09T23:25:05.387170+00:00"
+      "fetched_at": "2026-12-10T11:34:35.872285+00:00"
     }
   ]
 }
