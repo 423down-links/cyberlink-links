@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:26:13.802278+00:00",
+  "updated_at": "2026-12-30T11:48:17.935209+00:00",
   "products": [
     {
       "product": "PowerDirector",
@@ -14,22 +14,22 @@
       "build_date": "2026-12-23",
       "last_modified": "Thu, 24 Dec 2026 09:46:26 GMT",
       "md5": "73e1fbaac51c8aac2ccbb04a3aeb04fd",
-      "fetched_at": "2026-12-24T16:26:11.990797+00:00"
+      "fetched_at": "2026-12-30T11:48:16.803886+00:00"
     },
     {
       "product": "PhotoDirector",
       "product_key": "photodirector",
-      "version": "18.0.1218.0",
+      "version": "18.0.1228.0",
       "product_name": "PhotoDirector",
-      "link": "https://build.cyberlink.com/Retail/PhotoDirector/XQ9JNYQ8EWYCWSGI/PhotoDirector_18.0.11.1218.0840_bd75238ed0_31_Essential_PTD261210-01.exe",
+      "link": "https://build.cyberlink.com/Retail/PhotoDirector/U8L96ZRV7CK/PhotoDirector_18.0.12.1228.1636_a96d94c1f7_45_Essential_PTD261119-01.exe",
       "token": "5F73OXUQ5M4N8J",
       "downloader_url": "https://build.cyberlink.com/Retail/PhotoDirector/XQ9JNYQ8EWYCWSGI/CyberLink_PhotoDirector_Downloader.exe",
-      "size": 704173848,
-      "size_mb": 671.6,
-      "build_date": "2026-12-18",
-      "last_modified": "Fri, 18 Dec 2026 07:33:09 GMT",
-      "md5": "1254fa8c0351625629a363b6d255ef54",
-      "fetched_at": "2026-12-24T16:26:13.801488+00:00"
+      "size": 590564024,
+      "size_mb": 563.2,
+      "build_date": "2026-12-28",
+      "last_modified": "Tue, 29 Dec 2026 05:35:51 GMT",
+      "md5": "f741f11235dac42e670144d9e653310e",
+      "fetched_at": "2026-12-30T11:48:17.934292+00:00"
     }
   ]
 }
